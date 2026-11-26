@@ -24,7 +24,7 @@ else
 fi
 PIDS=()
 # Image pinned by digest (2.4.71); container names match httpd.conf.
-HTTPD_IMAGE="httpd:2.4.71@sha256:32e9403360ab2f1047523e72f256527fb9aee68b342abf6ad03f0d629157f3d9"
+HTTPD_IMAGE="httpd:2.4.71@sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
 CONTAINERS=(bt-ui-apache bt-ui-app bt-ui-app-short bt-ui-app-auth bt-ui-app-grace)
 NET=bt-ui-net
 
