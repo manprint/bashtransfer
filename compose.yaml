@@ -39,7 +39,10 @@ services:
         max-file: "3"
 
   nginx:
-    image: nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    # Pinned nginx base plus Alpine security updates (deploy/nginx/Dockerfile), built locally.
+    build: ./deploy/nginx
+    image: bashtransfer-nginx:local
+    pull_policy: build
     depends_on:
       app:
         condition: service_healthy

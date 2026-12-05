@@ -21,7 +21,7 @@ The following steps use the nginx stack. Do not start it on the public ports alr
    echo tcp_bbr | sudo tee /etc/modules-load.d/bbr.conf
    ```
 
-2. The VM needs only `compose.yaml` and `deploy/nginx/nginx.conf` (cloning the repository is the simplest way). Create `.env` next to `compose.yaml` (not versioned, permissions `600`):
+2. The VM needs only `compose.yaml` and `deploy/nginx/` (`nginx.conf`, `Dockerfile`) (cloning the repository is the simplest way). Create `.env` next to `compose.yaml` (not versioned, permissions `600`):
 
    ```
    BASHT_IMAGE=ghcr.io/owner/bashtransfer:1.0.0
@@ -188,9 +188,16 @@ The commands below refer to the nginx stack. For the app-only Apache deployment,
 Set the new tag in `.env` (`BASHT_IMAGE=ghcr.io/owner/bashtransfer:1.1.0`; use version tags, not `latest`, so you know what is running and can roll back), then:
 
 ```bash
-git pull                # only if compose.yaml or nginx.conf change
+git pull                # only if compose.yaml or deploy/nginx/ change
 docker compose pull
 docker compose up -d
+```
+
+The nginx image is built locally from `deploy/nginx/Dockerfile` (base pinned by digest, plus `apk upgrade`). To pick up new Alpine security fixes, rebuild without cache:
+
+```bash
+docker compose build --no-cache nginx
+docker compose up -d nginx
 ```
 
 To return to the previous version: restore the previous tag in `.env` and repeat `docker compose up -d`.
