@@ -1,7 +1,7 @@
 # Static build (CGO_ENABLED=0) and shell-free runtime. Images pinned by tag and digest (D14).
 # Builder runs on the build platform and cross-compiles for TARGETOS/TARGETARCH:
 # the multi-architecture image (amd64, arm64) needs no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS builder
 ARG TARGETOS
 ARG TARGETARCH
 # Release shown in the page footer and logged at startup: the CI passes the git tag (vX.Y.Z).
