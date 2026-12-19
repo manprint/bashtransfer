@@ -130,7 +130,7 @@ jobs:
         with:
           image-ref: bashtransfer:scan
           # Pinned scanner, updated with the action (version in the comment).
-          version: v0.76.2
+          version: v0.77.0
           scanners: vuln
           severity: HIGH,CRITICAL
           ignore-unfixed: true
